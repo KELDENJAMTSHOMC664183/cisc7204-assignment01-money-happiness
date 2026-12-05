@@ -1,8 +1,8 @@
 # Money and Happiness in America: Income, Subjective Well-Being, and Economic Growth (1972–2024)
 
-**Author:** Kelden Jamtsho (MC664183)  
+**Authors:** UN CHI KIT and Kelden Jamtsho, pair work  
 **Course:** CISC7204 Data Science and Data Visualization, University of Macau, 2026/2027 Semester 1  
-**Coursework:** Assignment 01 (individual)  
+**Coursework:** Assignment 01 - Preliminary Project Proposal  
 **Status:** Completed (October 2026)  
 **Portfolio:** https://keldenjamtshomc664183.github.io/data-science-portfolio/
 
