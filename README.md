@@ -1,9 +1,10 @@
 # Money and Happiness in America: Income, Subjective Well-Being, and Economic Growth (1972–2024)
 
-**Authors / Maintainers:**
-- Kelden Jamtsho
-
-**Course:** Data Science & Data Visualization  
+**Author:** Kelden Jamtsho (MC664183)  
+**Course:** CISC7204 Data Science and Data Visualization, University of Macau, 2026/2027 Semester 1  
+**Coursework:** Assignment 01 (individual)  
+**Status:** Completed (October 2026)  
+**Portfolio:** https://keldenjamtshomc664183.github.io/data-science-portfolio/
 
 ---
 
@@ -11,7 +12,7 @@
 
 Does money buy happiness, and does national economic growth make a society happier over time? 
 
-This project investigates the relationship between economic resources and subjective well-being in the United States over a 52-year period (1972–2024). Specifically, it examines the **Easterlin Paradox**—the divergence between cross-sectional income-happiness gradients and long-run national trends.
+This project investigates the relationship between economic resources and subjective well-being in the United States over a 52-year period (1972–2024). Specifically, it examines the **Easterlin Paradox**, the divergence between cross-sectional income-happiness gradients and long-run national trends.
 
 ### Research Question
 > *In the United States of America, how is family income associated with self-reported happiness, and how has this relationship, and the national level of reported happiness, changed between 1972 and 2024 as the country became substantially richer?*
@@ -45,8 +46,8 @@ This study combines individual-level survey data with macro-level national econo
 ### Tools & Libraries
 * **Language:** Python 3.x
 * **Data Processing:** `pandas`, `numpy`
-* **Statistical Analysis:** `scipy.stats`, `statsmodels` (OLS regression, Chi-Square tests, correlation analysis)
-* **Visualization:** `matplotlib`, `seaborn`, HTML/CSS/JS (for interactive dashboard generation)
+* **Statistical Analysis:** `scipy.stats`, `statsmodels`, `scikit-learn` (OLS regression, Chi-Square tests, correlation analysis, hold-out check)
+* **Visualization:** `matplotlib`, `seaborn`
 * **Environment:** Jupyter Notebook
 
 ### Analytical Workflow
@@ -71,33 +72,39 @@ This study combines individual-level survey data with macro-level national econo
 
 ---
 
-## 5. Instructions for Running the Analysis
+## 5. Visualizations
+
+| Figure | What it shows |
+|---|---|
+| ![Income gradient](figures/f1_gradient.png) | **F1** - share "very happy" by within-year income quintile (the cross-sectional gradient) |
+| ![Easterlin paradox](figures/f2_easterlin.png) | **F2** - real GDP per capita vs share "very happy", 1972-2024 (the long-run paradox) |
+| ![Rich-poor gap](figures/f3_gap.png) | **F3** - the happiness gap between the richest and poorest quintiles, widening since the 2000s |
+| ![Happiness composition](figures/f4_stack.png) | **F4** - composition of happiness answers by income quintile, 2024 |
+
+---
+
+## 6. Instructions for Running the Analysis
 
 ### Prerequisites
-Ensure you have Python 3.8+ installed along with the required packages:
+Python 3.10 or later. Install the dependencies from `requirements.txt`:
 
 ```bash
-pip install pandas numpy matplotlib seaborn scipy statsmodels requests jupyter
+git clone https://github.com/KELDENJAMTSHOMC664183/cisc7204-assignment01-money-happiness.git
+cd cisc7204-assignment01-money-happiness
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
-### Step-by-Step Execution
+### Data
+* The GSS single-year Stata files are cached in `data/gss_year/` (`GSS1972.dta` ... `GSS2024.dta`). If a file is missing, the notebook downloads that year's zip from NORC automatically and extracts it there.
+* World Bank GDP per capita is cached in `data/worldbank_gdp_pc_usa.json`; if the file is absent the notebook fetches it from the World Bank API.
 
-1. **Clone the Repository:**
-   ```bash
-   git clone https://github.com/KELDENJAMTSHOMC664183/CISC7204.git
-   cd CISC7204
-   ```
-
-2. **Download & Prepare Datasets:**
-   * Download the cumulative GSS Stata dataset (`GSS_stata.zip`) from [NORC](https://gss.norc.org/Get-The-Data) and extract `gss_cum.dta` into the project root or `data/` directory.
-   * The World Bank GDP data will be fetched automatically via API during notebook execution.
-
-3. **Run the Jupyter Notebook:**
-   ```bash
-   jupyter notebook
-   ```
-   * Open the primary notebook (`.ipynb`) in your browser.
-   * Run all cells sequentially (`Cell` -> `Run All`) to reproduce data cleaning, statistical tests, static figures, and the interactive HTML summary page.
+### Run
+```bash
+jupyter notebook analysis_notebook.ipynb
+```
+Choose **Kernel -> Restart & Run All**. The notebook reproduces the cleaning, statistical tests and the four figures in `figures/`.
 
 ---
 
@@ -105,8 +112,11 @@ pip install pandas numpy matplotlib seaborn scipy statsmodels requests jupyter
 
 ```text
 .
-├── data/                  # Local directory for raw/processed datasets
-├── figures/               # Generated static figures (PNG/SVG)
-├── index.html             # Interactive HTML results dashboard
-├── analysis_notebook.ipynb# Primary Python 3 Jupyter Notebook
-└── README.md              # Project documentation
+├── data/
+│   ├── gss_year/               # cached GSS single-year Stata files (1972-2024)
+│   └── worldbank_gdp_pc_usa.json
+├── figures/                    # F1-F4 static figures (PNG)
+├── analysis_notebook.ipynb     # main analysis notebook
+├── requirements.txt            # Python dependencies
+└── README.md
+```
